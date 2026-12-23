@@ -36,7 +36,7 @@ Windows (local)  →  GitHub  →  Hetzner (servidor)
 
 ```powershell
 # 1. Edite localmente
-cd C:\Workspace\ia\lead-qualifier
+cd C:\Workspace\kailor\lead-qualifier
 # ... edita os arquivos ...
 
 # 2. Commit + push
@@ -47,7 +47,7 @@ git push origin main
 
 ```bash
 # 3. Pull no servidor
-ssh root@kailor-server
+ssh root@5.75.170.67
 cd /opt/lead-qualifier
 git pull origin main
 
@@ -85,7 +85,7 @@ git pull origin main
 
 - **GitHub:** [`juanidives/lead-qualifier`](https://github.com/juanidives/lead-qualifier)
 - **Servidor:** `/opt/lead-qualifier` (Hetzner `kailor-server`, IP `5.75.170.67`)
-- **Local:** `C:\Workspace\ia\lead-qualifier`
+- **Local:** `C:\Workspace\kailor\lead-qualifier`
 
 ---
 
@@ -131,14 +131,14 @@ http://localhost:8000/docs
 ### 1 — Containers Docker
 
 ```powershell
-cd C:\Workspace\ia\lead-qualifier
+cd C:\Workspace\kailor\lead-qualifier
 docker compose up -d
 ```
 
 ### 2 — Backend (FastAPI)
 
 ```powershell
-cd C:\Workspace\ia\lead-qualifier\backend
+cd C:\Workspace\kailor\lead-qualifier\backend
 .\.venv\Scripts\Activate.ps1
 python -m uvicorn app.main:app --reload
 ```
@@ -148,7 +148,7 @@ Deixe esse terminal aberto.
 ### 3 — Celery Worker
 
 ```powershell
-cd C:\Workspace\ia\lead-qualifier\backend
+cd C:\Workspace\kailor\lead-qualifier\backend
 .\.venv\Scripts\Activate.ps1
 celery -A app.workers.celery_app worker --loglevel=info --pool=solo
 ```
@@ -158,7 +158,7 @@ celery -A app.workers.celery_app worker --loglevel=info --pool=solo
 ### 4 — Frontend (opcional, só pra testar via browser)
 
 ```powershell
-cd C:\Workspace\ia\lead-qualifier\frontend
+cd C:\Workspace\kailor\lead-qualifier\frontend
 npm run dev
 ```
 
@@ -168,7 +168,7 @@ Acesse: `http://localhost:3000`
 
 ## Trocar de cliente ativo
 
-Edite `C:\Workspace\ia\lead-qualifier\backend\.env`:
+Edite `C:\Workspace\kailor\lead-qualifier\backend\.env`:
 
 ```env
 # Para a clínica estética:
@@ -225,7 +225,7 @@ Pronto — o agente responde a partir desse momento.
 ### Para a Clínica Estética (Sofia)
 
 ```powershell
-$key = (Get-Content C:\Workspace\ia\lead-qualifier\backend\.env | Select-String "WEBHOOK_API_KEY=").ToString().Split("=")[1]
+$key = (Get-Content C:\Workspace\kailor\lead-qualifier\backend\.env | Select-String "WEBHOOK_API_KEY=").ToString().Split("=")[1]
 
 Invoke-WebRequest -Uri "http://localhost:8000/webhook/whatsapp" `
   -Method POST `
@@ -238,7 +238,7 @@ Invoke-WebRequest -Uri "http://localhost:8000/webhook/whatsapp" `
 ### Para a JB Bebidas (Juani)
 
 ```powershell
-$key = (Get-Content C:\Workspace\ia\lead-qualifier\backend\.env | Select-String "WEBHOOK_API_KEY=").ToString().Split("=")[1]
+$key = (Get-Content C:\Workspace\kailor\lead-qualifier\backend\.env | Select-String "WEBHOOK_API_KEY=").ToString().Split("=")[1]
 
 Invoke-WebRequest -Uri "http://localhost:8000/webhook/whatsapp" `
   -Method POST `

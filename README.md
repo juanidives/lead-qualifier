@@ -18,14 +18,14 @@ Cada cliente é uma pasta em `clients/<slug>/` com um `config.yaml` declarando a
 
 ## Cases em produção
 
-- **JB Bebidas** ([Resistencia, Argentina](https://www.google.com/maps/place/Resistencia,+Chaco)) — agente de vendas para distribuidora de bebidas. Atende em espanhol argentino, processa pedidos, valida estoque, gerencia pagamento por transferência ou efectivo, e notifica os donos via WhatsApp com comandos determinísticos (`CONFIRMAR PAGO`, `LISTO`, `ENVIADO`).
-- **Clínica Estética Belá** — agente de qualificação de leads para clínica de estética. Apresenta serviços, qualifica BANT (Budget, Authority, Need, Timeline) e agenda consultas.
+- **JB Bebidas** ([Argentina]) — agente de vendas para local de bebidas. Atende em espanhol argentino, processa pedidos, valida estoque, gerencia pagamento por transferência ou efectivo, e notifica os donos via WhatsApp com comandos determinísticos (`CONFIRMAR PAGO`, `LISTO`, `ENVIADO`).
+- **Clínica Estética** — agente de qualificação de leads para clínica de estética. Apresenta serviços, qualifica BANT (Budget, Authority, Need, Timeline) e agenda consultas.
 
 ## Stack
 
 | Camada | Tecnologia |
 |---|---|
-| Modelo | OpenAI (GPT-4.1-mini por padrão, configurável) |
+| Modelo | OpenAI (GPT-4.1 mini por padrão, configurável) |
 | Framework de agente | [Agno](https://github.com/agno-agi/agno) |
 | API | FastAPI + Uvicorn |
 | Gateway WhatsApp | Evolution API v2 (Baileys) |
